@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="420" viewBox="0 0 1040 420" role="img" aria-label="Sortie de file, checksec et strings sur crackme">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0e1729"/>
+      <stop offset="1" stop-color="#0a1120"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#020617" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+  <rect x="1" y="1" width="1038" height="418" rx="16" fill="url(#bg)" stroke="#1e2b45" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="2" y="2" width="1036" height="42" rx="15" fill="#111c33"/>
+  <rect x="2" y="30" width="1036" height="14" fill="#111c33"/>
+  <line x1="2" y1="44" x2="1038" y2="44" stroke="#1e2b45" stroke-width="1.5"/>
+  <circle cx="24" cy="23" r="6" fill="#f87171"/>
+  <circle cx="44" cy="23" r="6" fill="#fbbf24"/>
+  <circle cx="64" cy="23" r="6" fill="#34d399"/>
+  <text x="520" y="28" text-anchor="middle" font-family="Consolas, 'JetBrains Mono', monospace" font-size="13" fill="#64748b">bash — recon</text>
+
+  <g font-family="Consolas, 'JetBrains Mono', 'Courier New', monospace" font-size="17" xml:space="preserve">
+    <text x="26" y="82"><tspan fill="#34d399">$</tspan><tspan fill="#f1f5f9"> file crackme</tspan></text>
+    <text x="26" y="110" fill="#93a4bc">crackme: ELF 64-bit LSB pie executable, x86-64, dynamically linked, stripped</text>
+
+    <text x="26" y="146"><tspan fill="#34d399">$</tspan><tspan fill="#f1f5f9"> checksec --file=crackme</tspan></text>
+    <text x="26" y="174"><tspan fill="#38bdf8">    Arch:    </tspan><tspan fill="#dbe7f7">amd64-64-little</tspan></text>
+    <text x="26" y="202"><tspan fill="#38bdf8">    RELRO:   </tspan><tspan fill="#dbe7f7">Full RELRO</tspan></text>
+    <text x="26" y="230"><tspan fill="#38bdf8">    Stack:   </tspan><tspan fill="#dbe7f7">Canary found</tspan></text>
+    <text x="26" y="258"><tspan fill="#38bdf8">    NX:      </tspan><tspan fill="#dbe7f7">NX enabled</tspan></text>
+    <text x="26" y="286"><tspan fill="#38bdf8">    PIE:     </tspan><tspan fill="#dbe7f7">PIE enabled</tspan></text>
+
+    <text x="26" y="322"><tspan fill="#34d399">$</tspan><tspan fill="#f1f5f9"> strings -n 5 crackme | grep -i usage</tspan></text>
+    <text x="26" y="350" fill="#fbbf24">usage: crackme &lt;flag&gt;</text>
+    <text x="26" y="386"><tspan fill="#34d399">$</tspan><tspan fill="#64748b"> _</tspan></text>
+  </g>
+</svg>

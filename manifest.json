@@ -1,0 +1,180 @@
+{
+  "generatedAt": "2026-12-29T22:24:12.751Z",
+  "items": [
+    {
+      "slug": "idk-optimization0",
+      "title": "optimization0 — idktheCTF 2026",
+      "event": "idktheCTF 2026",
+      "category": "reverse",
+      "date": "2026-12-26",
+      "tags": [
+        "rev",
+        "xor"
+      ],
+      "flag": "idk{7H47_W45_C0mP13731y_uN0P7!M!z3d_097c3079732b0815c032eae8fb4}",
+      "excerpt": "Le challenge optimization0 (idktheCTF 2026) demande de comprendre un binaire sans code source. Sa fonction main lit le texte saisi par l'utilisateur et le passe à une fonction scramble, qui parcourt les 64 premiers caractères : elle mélange chaque octet ave…",
+      "incomplete": false,
+      "demo": false,
+      "href": "idk-optimization0/index.html"
+    },
+    {
+      "slug": "idk-washington",
+      "title": "Washington — idktheCTF 2026",
+      "event": "idktheCTF 2026",
+      "category": "osint",
+      "date": "2026-12-26",
+      "tags": [
+        "osint"
+      ],
+      "flag": "idk{4_3_2_5948_460}",
+      "excerpt": "Le challenge OSINT Washington (idktheCTF 2026, 100 points) demandait de retrouver combien de fois un sujet avait été repéré, combien de villes et d'États uniques il avait visités, combien de miles il avait parcourus et combien de jours avait duré son péripl…",
+      "incomplete": false,
+      "demo": false,
+      "href": "idk-washington/index.html"
+    },
+    {
+      "slug": "vuln-analyse",
+      "title": "Analyse du binaire vuln — idktheCTF 2026",
+      "event": "idktheCTF 2026",
+      "category": "pwn",
+      "date": "2026-12-27",
+      "tags": [
+        "pwn",
+        "rev"
+      ],
+      "flag": "",
+      "excerpt": "Ce second binaire, vuln, est un ELF 64 bits stripped lié à libc. Son main désactive le buffering de stdout, installe un gestionnaire SIGSEGV à 0x404012c5, sauvegarde un contexte avec setjmp, place un stack canary sur la pile, puis lit un rapport avec gets d…",
+      "incomplete": true,
+      "demo": false,
+      "href": "vuln-analyse/index.html"
+    },
+    {
+      "slug": "idk-stale-cookies",
+      "title": "Stale Cookies — idktheCTF 2026",
+      "event": "idktheCTF 2026",
+      "category": "web",
+      "date": "2026-12-26",
+      "tags": [
+        "web",
+        "cookies"
+      ],
+      "flag": "",
+      "excerpt": "Le challenge web Stale Cookies (idktheCTF 2026, 100 points) commence par un fichier robots.txt qui révèle /admin et /flag, et par une page /flag qui donne la recette du cookie de session : encoder le JSON en Base64, le convertir en entier, faire un XOR avec…",
+      "incomplete": true,
+      "demo": false,
+      "href": "idk-stale-cookies/index.html"
+    },
+    {
+      "slug": "demo-rev",
+      "title": "Crackme XOR — Blasphemy",
+      "event": "Blasphemy Lab",
+      "category": "reverse",
+      "date": "2026-12-27",
+      "tags": [
+        "rev",
+        "elf",
+        "xor"
+      ],
+      "flag": "BLS{x0r_1s_n0t_crypt0}",
+      "excerpt": "Ce crackme est un binaire Linux qui attend un flag de 22 caractères commençant par BLS{ et finissant par }. Pour chaque caractère intérieur, il mélange sa valeur avec une clé qui dépend de sa position (un XOR avec 0x5A + la position), compare le résultat à…",
+      "incomplete": false,
+      "demo": true,
+      "href": "demo-rev/index.html"
+    }
+  ],
+  "notions": [
+    {
+      "slug": "indirect-function-call",
+      "title": "Appel indirect de fonction (indirect function call)",
+      "summary": "Appeler une fonction via un pointeur stocké en mémoire (call rax) plutôt que par un nom fixe.",
+      "updatedAt": "2026-12-29T21:30:00.000Z",
+      "href": "notions/indirect-function-call.html",
+      "sources": [
+        "challenges/vuln-analyse/writeup.json"
+      ]
+    },
+    {
+      "slug": "naivecache-cache-web",
+      "title": "Cache web (NaiveCache)",
+      "summary": "Un cache conserve des pages par URL ; si le snapshot a été pris avant la publication du flag, la page servie peut être périmée.",
+      "updatedAt": "2026-12-29T21:30:00.000Z",
+      "href": "notions/naivecache-cache-web.html",
+      "sources": [
+        "challenges/idk-stale-cookies/writeup.json"
+      ]
+    },
+    {
+      "slug": "cookie-session",
+      "title": "Cookie de session et encodage",
+      "summary": "Le cookie de session transforme un JSON en Base64, puis applique XOR, multiplication et modulo pour fabriquer la valeur envoyée au navigateur.",
+      "updatedAt": "2026-12-29T21:30:00.000Z",
+      "href": "notions/cookie-session.html",
+      "sources": [
+        "challenges/idk-stale-cookies/writeup.json"
+      ]
+    },
+    {
+      "slug": "gets-buffer-overflow",
+      "title": "gets() et buffer overflow",
+      "summary": "gets() lit l'entrée sans vérifier la taille du tampon ; les octets en trop écrasent la mémoire voisine, c'est un débordement de tampon.",
+      "updatedAt": "2026-12-29T21:30:00.000Z",
+      "href": "notions/gets-buffer-overflow.html",
+      "sources": [
+        "challenges/vuln-analyse/writeup.json"
+      ]
+    },
+    {
+      "slug": "little-endian",
+      "title": "Little-endian",
+      "summary": "Convention d'ordre des octets en mémoire : l'octet de poids faible en premier.",
+      "updatedAt": "2026-12-29T22:24:03.721Z",
+      "href": "notions/little-endian.html",
+      "sources": [
+        "challenges/the-keypad/notes.ndjson"
+      ]
+    },
+    {
+      "slug": "movabs",
+      "title": "MOVABS",
+      "summary": "Variante de mov en x86-64 pour charger une constante immédiate ou une adresse de 64 bits complète.",
+      "updatedAt": "2026-12-29T22:24:03.620Z",
+      "href": "notions/movabs.html",
+      "sources": [
+        "challenges/the-keypad/notes.ndjson"
+      ]
+    },
+    {
+      "slug": "reverse-engineering",
+      "title": "Reverse engineering (rétro-ingénierie)",
+      "summary": "Analyser un programme existant pour comprendre comment il fonctionne, sans disposer de ses plans ni de son code source.",
+      "updatedAt": "2026-12-29T21:30:00.000Z",
+      "href": "notions/reverse-engineering.html",
+      "sources": [
+        "challenges/idk-optimization0/writeup.json",
+        "challenges/demo-rev/writeup.json"
+      ]
+    },
+    {
+      "slug": "stack-canary",
+      "title": "Stack canary",
+      "summary": "Valeur de sécurité stockée sur la pile pour détecter une corruption de la pile avant le retour d'une fonction.",
+      "updatedAt": "2026-12-29T21:22:47.199Z",
+      "href": "notions/stack-canary.html",
+      "sources": [
+        "challenges/vuln-analyse/writeup.json"
+      ]
+    },
+    {
+      "slug": "xor",
+      "title": "XOR (ou exclusif)",
+      "summary": "Opération bit à bit qui renvoie 1 quand les deux bits comparés sont différents ; appliquée deux fois avec la même valeur, elle annule l'effet.",
+      "updatedAt": "2026-12-29T21:30:00.000Z",
+      "href": "notions/xor.html",
+      "sources": [
+        "challenges/idk-optimization0/writeup.json",
+        "challenges/demo-rev/writeup.json",
+        "challenges/idk-stale-cookies/writeup.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="darkreader-lock">
+<title>Blasphemy — Writeups CTF · Dexter.pwn</title>
+<meta name="description" content="Writeups CTF de Dexter.pwn : reverse engineering, pwn, web et OSINT expliqués simplement.">
+<style>
+:root{
+  --black:#0a0a0a; --paper:#f3f0e8; --white:#fff; --ink:#171512; --red:#e10600; --red-dark:#a80400;
+  --muted:#5b564d; --faint:#8a8478; --line:rgba(10,10,10,.18);
+  --display:"Bahnschrift","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --sans:"Segoe UI",Tahoma,Geneva,Verdana,Arial,sans-serif;
+  --mono:"Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+::selection{background:var(--red);color:#fff}
+.topbar{background:var(--black);color:#fff;border-bottom:3px solid var(--red)}
+.topbar-in{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--display);font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:1rem;color:#fff;text-decoration:none}
+.brand-mark{display:inline-grid;place-items:center;background:var(--red);color:#fff;font-family:var(--mono);font-size:.74rem;padding:3px 6px;line-height:1}
+.topbar-note{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:#b9b4aa}
+main{max-width:1160px;margin:0 auto;padding:0 24px 64px}
+.hero{padding:64px 0 42px;border-bottom:2px solid var(--black)}
+.kicker{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red-dark);margin:0 0 12px}
+.kicker::before{content:"";display:inline-block;width:22px;height:2px;background:var(--red);vertical-align:middle;margin-right:9px}
+h1{font-family:var(--display);font-size:clamp(2.8rem,7vw,5.8rem);line-height:.9;font-weight:800;letter-spacing:.005em;text-transform:uppercase;margin:0 0 18px;color:var(--black)}
+h1 .red{color:var(--red)}
+.hero p{margin:0;max-width:62ch;color:var(--muted);font-size:1.04rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding-top:34px}
+.card{background:var(--white);border:1px solid var(--black);border-top:4px solid var(--black);padding:22px 24px 20px;display:flex;flex-direction:column;min-width:0}
+.card:hover{border-top-color:var(--red)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.num{font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.08em;color:var(--faint)}
+.badge{font-family:var(--mono);font-size:.6rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:3px 7px;border:1px solid var(--black)}
+.badge.done{background:var(--black);color:#fff;border-color:var(--black)}
+.badge.incomplete{background:var(--red);color:#fff;border-color:var(--red)}
+.badge.demo{background:transparent;color:var(--black)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:var(--mono);font-size:.68rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.meta .meta-event{color:var(--red-dark);font-weight:700}
+.meta .sep{color:var(--faint)}
+.card h2{font-family:var(--display);font-size:clamp(1.35rem,2.2vw,1.75rem);line-height:1.05;text-transform:uppercase;letter-spacing:.02em;margin:0 0 12px;color:var(--black)}
+.card h2 a{text-decoration:none}
+.card h2 a:hover{color:var(--red)}
+.excerpt{flex:1;margin:0 0 18px;color:#332f29;font-size:.93rem;line-height:1.62}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line)}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-family:var(--mono);font-size:.62rem;letter-spacing:.03em;padding:2px 6px;border:1px solid var(--line);color:var(--muted)}
+.read{font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;background:var(--red);color:#fff;padding:8px 11px;border:1px solid var(--red);white-space:nowrap}
+.read:hover{background:var(--black);border-color:var(--black);color:#fff}
+.empty{padding:42px 0;color:var(--muted)}
+.notions{padding:34px 0 4px;border-bottom:2px solid var(--black);margin-bottom:4px}
+.notions-head .kicker{margin-bottom:6px}
+.notions-head h2{font-family:var(--display);font-size:clamp(1.6rem,3vw,2.4rem);line-height:1;text-transform:uppercase;letter-spacing:.01em;margin:0 0 18px;color:var(--black)}
+.notion-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-bottom:26px}
+.notion-card{background:var(--white);border:1px solid var(--black);border-left:4px solid var(--red);padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.notion-card h3{font-family:var(--display);font-size:1.15rem;line-height:1.08;text-transform:uppercase;letter-spacing:.02em;margin:0;color:var(--black)}
+.notion-card h3 a{text-decoration:none}
+.notion-card h3 a:hover{color:var(--red)}
+.notion-card p{flex:1;margin:0;color:#332f29;font-size:.88rem;line-height:1.55}
+.notion-card .read{align-self:flex-start}
+footer{max-width:1160px;margin:0 auto;padding:22px 24px 40px;border-top:2px solid var(--black);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:.66rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:900px){.notion-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.grid{grid-template-columns:1fr}.notion-grid{grid-template-columns:1fr}.hero{padding:44px 0 32px}main,footer{padding-left:16px;padding-right:16px}.topbar-in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./"><span class="brand-mark">B/</span> Blasphemy</a>
+    <span class="topbar-note">Dexter.pwn / writeups CTF</span>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <p class="kicker">Dexter.pwn · writeups CTF</p>
+    <h1>Writeups <span class="red">CTF</span></h1>
+    <p>Reverse engineering, pwn, web et OSINT : nos analyses, notre code et nos captures, expliqués simplement. Les notions clés sont regroupées dans les références.</p>
+  </section>
+<section class="notions" aria-label="Notions et références">
+  <div class="notions-head">
+    <p class="kicker">Références</p>
+    <h2>Notions expliquées</h2>
+  </div>
+  <div class="notion-grid">
+<article class="notion-card">
+  <h3><a href="notions/indirect-function-call.html">Appel indirect de fonction (indirect function call)</a></h3>
+  <p>Appeler une fonction via un pointeur stocké en mémoire (call rax) plutôt que par un nom fixe.</p>
+  <a class="read" href="notions/indirect-function-call.html">Lire la référence <span aria-hidden="true">→</span></a>
+</article>
+<article class="notion-card">
+  <h3><a href="notions/naivecache-cache-web.html">Cache web (NaiveCache)</a></h3>
+  <p>Un cache conserve des pages par URL ; si le snapshot a été pris avant la publication du flag, la page servie peut être périmée.</p>
+  <a class="read" href="notions/naivecache-cache-web.html">Lire la référence <span aria-hidden="true">→</span></a>
+</article>
+<article class="notion-card">
+  <h3><a href="notions/cookie-session.html">Cookie de session et encodage</a></h3>
+  <p>Le cookie de session transforme un JSON en Base64, puis applique XOR, multiplication et modulo pour fabriquer la valeur envoyée au navigateur.</p>
+  <a class="read" href="notions/cookie-session.html">Lire la référence <span aria-hidden="true">→</span></a>
+</article>
+<article class="notion-card">
+  <h3><a href="notions/gets-buffer-overflow.html">gets() et buffer overflow</a></h3>
+  <p>gets() lit l&#39;entrée sans vérifier la taille du tampon ; les octets en trop écrasent la mémoire voisine, c&#39;est un débordement de tampon.</p>
+  <a class="read" href="notions/gets-buffer-overflow.html">Lire la référence <span aria-hidden="true">→</span></a>
+</article>
+<article class="notion-card">
+  <h3><a href="notions/little-endian.html">Little-endian</a></h3>
+  <p>Convention d&#39;ordre des octets en mémoire : l&#39;octet de poids faible en premier.</p>
+  <a class="read" href="notions/little-endian.html">Lire la référence <span aria-hidden="true">→</span></a>
+</article>
+<article class="notion-card">
+  <h3><a href="notions/movabs.html">MOVABS</a></h3>
+  <p>Variante de mov en x86-64 pour charger une constante immédiate ou une adresse de 64 bits complète.</p>
+  <a class="read" href="notions/movabs.html">Lire la référence <span aria-hidden="true">→</span></a>
+</article>
+<article class="notion-card">
+  <h3><a href="notions/reverse-engineering.html">Reverse engineering (rétro-ingénierie)</a></h3>
+  <p>Analyser un programme existant pour comprendre comment il fonctionne, sans disposer de ses plans ni de son code source.</p>
+  <a class="read" href="notions/reverse-engineering.html">Lire la référence <span aria-hidden="true">→</span></a>
+</article>
+<article class="notion-card">
+  <h3><a href="notions/stack-canary.html">Stack canary</a></h3>
+  <p>Valeur de sécurité stockée sur la pile pour détecter une corruption de la pile avant le retour d&#39;une fonction.</p>
+  <a class="read" href="notions/stack-canary.html">Lire la référence <span aria-hidden="true">→</span></a>
+</article>
+<article class="notion-card">
+  <h3><a href="notions/xor.html">XOR (ou exclusif)</a></h3>
+  <p>Opération bit à bit qui renvoie 1 quand les deux bits comparés sont différents ; appliquée deux fois avec la même valeur, elle annule l&#39;effet.</p>
+  <a class="read" href="notions/xor.html">Lire la référence <span aria-hidden="true">→</span></a>
+</article>
+  </div>
+</section>
+  <section class="grid" aria-label="Liste des writeups">
+<article class="card">
+  <div class="card-head">
+    <span class="num">01</span>
+    <span class="badge done">Terminé</span>
+  </div>
+  <div class="meta"><span class="meta-event">idktheCTF 2026</span><span class="sep">/</span><span>reverse</span><span class="sep">/</span><span>2026-12-26</span></div>
+  <h2><a href="idk-optimization0/index.html">optimization0 — idktheCTF 2026</a></h2>
+  <p class="excerpt">Le challenge optimization0 (idktheCTF 2026) demande de comprendre un binaire sans code source. Sa fonction main lit le texte saisi par l&#39;utilisateur et le passe à une fonction scramble, qui parcourt les 64 premiers caractères : elle mélange chaque octet ave…</p>
+  <div class="card-foot">
+    <div class="tags"><span class="tag">#rev</span><span class="tag">#xor</span></div>
+    <a class="read" href="idk-optimization0/index.html">Lire le writeup <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card">
+  <div class="card-head">
+    <span class="num">02</span>
+    <span class="badge done">Terminé</span>
+  </div>
+  <div class="meta"><span class="meta-event">idktheCTF 2026</span><span class="sep">/</span><span>osint</span><span class="sep">/</span><span>2026-12-26</span></div>
+  <h2><a href="idk-washington/index.html">Washington — idktheCTF 2026</a></h2>
+  <p class="excerpt">Le challenge OSINT Washington (idktheCTF 2026, 100 points) demandait de retrouver combien de fois un sujet avait été repéré, combien de villes et d&#39;États uniques il avait visités, combien de miles il avait parcourus et combien de jours avait duré son péripl…</p>
+  <div class="card-foot">
+    <div class="tags"><span class="tag">#osint</span></div>
+    <a class="read" href="idk-washington/index.html">Lire le writeup <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card">
+  <div class="card-head">
+    <span class="num">03</span>
+    <span class="badge incomplete">Non terminé</span>
+  </div>
+  <div class="meta"><span class="meta-event">idktheCTF 2026</span><span class="sep">/</span><span>pwn</span><span class="sep">/</span><span>2026-12-27</span></div>
+  <h2><a href="vuln-analyse/index.html">Analyse du binaire vuln — idktheCTF 2026</a></h2>
+  <p class="excerpt">Ce second binaire, vuln, est un ELF 64 bits stripped lié à libc. Son main désactive le buffering de stdout, installe un gestionnaire SIGSEGV à 0x404012c5, sauvegarde un contexte avec setjmp, place un stack canary sur la pile, puis lit un rapport avec gets d…</p>
+  <div class="card-foot">
+    <div class="tags"><span class="tag">#pwn</span><span class="tag">#rev</span></div>
+    <a class="read" href="vuln-analyse/index.html">Lire le writeup <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card">
+  <div class="card-head">
+    <span class="num">04</span>
+    <span class="badge incomplete">Non terminé</span>
+  </div>
+  <div class="meta"><span class="meta-event">idktheCTF 2026</span><span class="sep">/</span><span>web</span><span class="sep">/</span><span>2026-12-26</span></div>
+  <h2><a href="idk-stale-cookies/index.html">Stale Cookies — idktheCTF 2026</a></h2>
+  <p class="excerpt">Le challenge web Stale Cookies (idktheCTF 2026, 100 points) commence par un fichier robots.txt qui révèle /admin et /flag, et par une page /flag qui donne la recette du cookie de session : encoder le JSON en Base64, le convertir en entier, faire un XOR avec…</p>
+  <div class="card-foot">
+    <div class="tags"><span class="tag">#web</span><span class="tag">#cookies</span></div>
+    <a class="read" href="idk-stale-cookies/index.html">Lire le writeup <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="card">
+  <div class="card-head">
+    <span class="num">05</span>
+    <span class="badge demo">Démo</span>
+  </div>
+  <div class="meta"><span class="meta-event">Blasphemy Lab</span><span class="sep">/</span><span>reverse</span><span class="sep">/</span><span>2026-12-27</span></div>
+  <h2><a href="demo-rev/index.html">Crackme XOR — Blasphemy</a></h2>
+  <p class="excerpt">Ce crackme est un binaire Linux qui attend un flag de 22 caractères commençant par BLS{ et finissant par }. Pour chaque caractère intérieur, il mélange sa valeur avec une clé qui dépend de sa position (un XOR avec 0x5A + la position), compare le résultat à…</p>
+  <div class="card-foot">
+    <div class="tags"><span class="tag">#rev</span><span class="tag">#elf</span><span class="tag">#xor</span></div>
+    <a class="read" href="demo-rev/index.html">Lire le writeup <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+  </section>
+</main>
+<footer>
+  <span>Blasphemy · assistant CTF de Dexter.pwn</span>
+  <span>5 writeups · 9 notions</span>
+</footer>
+</body>
+</html>

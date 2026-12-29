@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="264" viewBox="0 0 1040 264" role="img" aria-label="Exécution du solveur Python puis validation du flag par le crackme">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0e1729"/>
+      <stop offset="1" stop-color="#0a1120"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#020617" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+  <rect x="1" y="1" width="1038" height="262" rx="16" fill="url(#bg)" stroke="#1e2b45" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="2" y="2" width="1036" height="42" rx="15" fill="#111c33"/>
+  <rect x="2" y="30" width="1036" height="14" fill="#111c33"/>
+  <line x1="2" y1="44" x2="1038" y2="44" stroke="#1e2b45" stroke-width="1.5"/>
+  <circle cx="24" cy="23" r="6" fill="#f87171"/>
+  <circle cx="44" cy="23" r="6" fill="#fbbf24"/>
+  <circle cx="64" cy="23" r="6" fill="#34d399"/>
+  <text x="520" y="28" text-anchor="middle" font-family="Consolas, 'JetBrains Mono', monospace" font-size="13" fill="#64748b">bash — solve</text>
+
+  <g font-family="Consolas, 'JetBrains Mono', 'Courier New', monospace" font-size="17" xml:space="preserve">
+    <text x="26" y="80"><tspan fill="#34d399">$</tspan><tspan fill="#f1f5f9"> python3 solve.py</tspan></text>
+    <text x="26" y="108" fill="#34d399" font-weight="700">BLS{x0r_1s_n0t_crypt0}</text>
+
+    <text x="26" y="146"><tspan fill="#34d399">$</tspan><tspan fill="#f1f5f9"> ./crackme 'BLS{x0r_1s_n0t_crypt0}'</tspan></text>
+    <text x="26" y="174" fill="#93a4bc">=== Blasphemy crackme ===</text>
+    <text x="26" y="202" fill="#34d399" font-weight="700">Bien joue !</text>
+  </g>
+
+  <rect x="760" y="60" width="246" height="174" rx="12" fill="rgba(52,211,153,0.08)" stroke="rgba(52,211,153,0.35)"/>
+  <text x="883" y="94" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#34d399" letter-spacing="2">FLAG VALIDÉ</text>
+  <text x="883" y="132" text-anchor="middle" font-family="Consolas, monospace" font-size="16" fill="#a7f3d0">22 / 22 caractères</text>
+  <text x="883" y="160" text-anchor="middle" font-family="Consolas, monospace" font-size="16" fill="#a7f3d0">17 octets XOR</text>
+  <text x="883" y="188" text-anchor="middle" font-family="Consolas, monospace" font-size="16" fill="#a7f3d0">checksum 0x2F5 ✓</text>
+  <text x="883" y="216" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#6ee7b7">crackme → exit 0</text>
+</svg>

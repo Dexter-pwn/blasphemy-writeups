@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="darkreader-lock">
+<title>gets() et buffer overflow — Notions Blasphemy</title>
+<meta name="description" content="gets() lit l&#39;entrée sans vérifier la taille du tampon ; les octets en trop écrasent la mémoire voisine, c&#39;est un débordement de tampon.">
+<style>
+:root{
+  --black:#0a0a0a; --paper:#f3f0e8; --white:#fff; --ink:#171512; --red:#e10600; --red-dark:#a80400;
+  --muted:#5b564d; --faint:#8a8478; --line:rgba(10,10,10,.18);
+  --display:"Bahnschrift","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --sans:"Segoe UI",Tahoma,Geneva,Verdana,Arial,sans-serif;
+  --mono:"Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65}
+a{color:var(--red-dark)}
+.topbar{background:var(--black);color:#fff;border-bottom:3px solid var(--red)}
+.topbar-in{max-width:900px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--display);font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:1rem;color:#fff;text-decoration:none}
+.brand-mark{display:inline-grid;place-items:center;background:var(--red);color:#fff;font-family:var(--mono);font-size:.74rem;padding:3px 6px;line-height:1}
+.topbar-note{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:#b9b4aa}
+main{max-width:900px;margin:0 auto;padding:36px 24px 64px}
+.kicker{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red-dark);margin:0 0 8px}
+h1{font-family:var(--display);font-size:clamp(2rem,5vw,3.4rem);line-height:.95;font-weight:800;text-transform:uppercase;margin:0 0 14px;color:var(--black)}
+.summary-box{background:var(--white);border:1px solid var(--black);border-left:5px solid var(--red);padding:16px 18px;margin:18px 0 26px;font-size:1.04rem}
+.notion-body{background:var(--white);border:1px solid var(--line);padding:10px 26px 22px;overflow-wrap:anywhere}
+.notion-body h1{display:none}
+.notion-body h2{font-family:var(--display);text-transform:uppercase;letter-spacing:.02em;font-size:1.45rem;border-bottom:2px solid var(--black);padding-bottom:8px;margin-top:30px}
+.notion-body h3{font-family:var(--mono);font-size:.86rem;letter-spacing:.04em;text-transform:uppercase;margin-top:25px}
+.notion-body code{font-family:var(--mono);font-size:.86em;background:#ece8de;padding:1px 5px;border:1px solid var(--line)}
+.notion-body pre{background:var(--black);color:#f5f2ea;padding:14px 16px;overflow:auto}
+.notion-body pre code{background:transparent;border:0;padding:0;color:inherit}
+.notion-body blockquote{border-left:4px solid var(--red);margin:16px 0;padding:6px 16px;color:var(--muted);background:#faf8f2}
+.notion-body table{border-collapse:collapse;width:100%;margin:16px 0;font-size:.93rem}
+.notion-body th,.notion-body td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+.notion-body th{background:var(--black);color:#fff;font-family:var(--mono);font-size:.72rem;text-transform:uppercase}
+.notion-body li{margin:4px 0}
+.meta-line{font-family:var(--mono);font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.sources{font-size:.86rem;padding-left:20px}
+.muted{color:var(--muted)}
+.back{display:inline-block;margin-top:24px;font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;text-decoration:none}
+footer{max-width:900px;margin:0 auto;padding:22px 24px 40px;border-top:2px solid var(--black);font-family:var(--mono);font-size:.66rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../"><span class="brand-mark">B/</span> Blasphemy</a>
+    <span class="topbar-note">Dexter.pwn / notions &amp; références</span>
+  </div>
+</header>
+<main>
+  <p class="kicker">Référence · mise à jour 2026-12-29</p>
+  <h1>gets() et buffer overflow</h1>
+  <div class="summary-box">gets() lit l&#39;entrée sans vérifier la taille du tampon ; les octets en trop écrasent la mémoire voisine, c&#39;est un débordement de tampon.</div>
+  <article class="notion-body md"><h3>gets() et buffer overflow</h3>
+<blockquote><p><strong>En bref :</strong> gets() lit l'entrée sans vérifier la taille du tampon ; les octets en trop écrasent la mémoire voisine, c'est un débordement de tampon.</p></blockquote>
+<h4>Explication de référence</h4>
+<p>En Pwn, <code class="ic">gets()</code> est une fonction à surveiller : elle <strong>ne vérifie jamais la taille des données saisies</strong>. Elle lit l'entrée jusqu'à un retour à la ligne ou la fin du flux, sans limite par rapport à la capacité du buffer.</p>
+<p>Si l'utilisateur fournit plus de données que le buffer ne peut en contenir, les octets supplémentaires écrasent les données adjacentes en mémoire (variables locales, pointeur de base ou adresse de retour). C'est pour cette raison que <code class="ic">gets()</code> a été retirée de la bibliothèque standard C à partir de C11.</p>
+<p>À l'inverse, <code class="ic">fgets()</code> limite la lecture à la taille demandée : dans <code class="ic">vuln</code>, <code class="ic">fgets(rbp-0x10, 8, stdin)</code> lit au maximum 8 octets.</p>
+<p>Dans le binaire <code class="ic">vuln</code>, la lecture avec <code class="ic">gets()</code> se fait dans le buffer global à l'adresse <code class="ic">0x004040e0</code>.</p>
+<h4>Anciennes versions</h4>
+<p>_(aucune pour l'instant)_</p></article>
+  <section class="notion-sources">
+    <p class="meta-line">Sources</p>
+    <ul class="sources"><li><a href="../vuln-analyse/index.html"><code>challenges/vuln-analyse/writeup.json</code></a> <span class="muted">— writeup lié</span></li></ul>
+  </section>
+  <a class="back" href="../">← Retour aux writeups</a>
+</main>
+<footer>
+  <span>Blasphemy · notions Dexter.pwn</span>
+  <span>Référence</span>
+</footer>
+</body>
+</html>
